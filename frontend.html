@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HE Shoes Premium</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:auto;
+      scroll-padding-top:120px;
+    }
+
+    body{
+      background:#0d0d0d;
+      color:white;
+      overflow:hidden;
+      height:100vh;
+    }
+
+    body::-webkit-scrollbar{
+      display:none;
+    }
+
+    header{
+      width:100%;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.5);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:700;
+      color:#00c3ff;
+      letter-spacing:1px;
+      animation:glow 2s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #00c3ff;
+      }
+      to{
+        text-shadow:0 0 25px #00c3ff;
+      }
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav ul li a::after{
+      content:'';
+      width:0;
+      height:2px;
+      background:#00c3ff;
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover::after{
+      width:100%;
+    }
+
+    nav ul li a:hover{
+      color:#00c3ff;
+    }
+
+    .icons{
+      display:flex;
+      gap:15px;
+      font-size:20px;
+      cursor:pointer;
+    }
+
+    .hero{
+      width:100%;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 8%;
+      background:
+      radial-gradient(circle at top right,#00c3ff55,#000000 45%),
+      radial-gradient(circle at bottom left,#0044ff33,#000000 35%),
+      linear-gradient(135deg,#050505,#111111);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-text{
+      width:50%;
+      animation:slideLeft 1.2s ease;
+    }
+
+    .hero-text h1{
+      font-size:75px;
+      line-height:90px;
+      margin-bottom:20px;
+    }
+
+    .hero-text h1 span{
+      color:#00c3ff;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      color:#bdbdbd;
+      margin-bottom:30px;
+      line-height:30px;
+    }
+
+    .hero-image{
+      width:45%;
+      display:flex;
+      justify-content:center;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .hero-image img{
+      width:100%;
+      max-width:550px;
+      filter:drop-shadow(0 0 35px rgba(0,195,255,0.6));
+      animation:rotateShoe 8s linear infinite alternate;
+    }
+
+    @keyframes rotateShoe{
+      from{
+        transform:rotate(-5deg);
+      }
+      to{
+        transform:rotate(5deg);
+      }
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-20px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    @keyframes slideLeft{
+      from{
+        opacity:0;
+        transform:translateX(-100px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    .btn{
+      padding:14px 35px;
+      border:none;
+      border-radius:50px;
+      background:#00c3ff;
+      color:black;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(0,195,255,0.5);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      background:white;
+      box-shadow:0 0 30px white;
+    }
+
+    section{
+      padding:120px 8%;
+      width:100%;
+      height:100vh;
+      display:none;
+      overflow-y:auto;
+    }
+
+    #home{
+      display:flex;
+    }
+
+    .title{
+      text-align:center;
+      font-size:50px;
+      margin-bottom:60px;
+      position:relative;
+    }
+
+    .title span{
+      color:#00c3ff;
+    }
+
+    .search-box{
+      display:flex;
+      justify-content:center;
+      margin-bottom:40px;
+    }
+
+    .search-box input{
+      width:400px;
+      padding:15px;
+      border:none;
+      border-radius:50px;
+      outline:none;
+      background:#1a1a1a;
+      color:white;
+      font-size:16px;
+      box-shadow:0 0 10px rgba(255,255,255,0.1);
+    }
+
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:linear-gradient(180deg,#161616,#0e0e0e);
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.5s;
+      position:relative;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    .card:hover{
+      transform:translateY(-15px) scale(1.02);
+      box-shadow:0 0 25px rgba(0,195,255,0.35);
+    }
+
+    .card img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .card:hover img{
+      transform:scale(1.1);
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      font-size:25px;
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:#00c3ff;
+      font-size:26px;
+      margin:12px 0;
+      font-weight:600;
+    }
+
+    .rating{
+      color:gold;
+      margin-bottom:12px;
+    }
+
+    .size{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:12px;
+      background:#242424;
+      color:white;
+      margin-bottom:15px;
+    }
+
+    .cart-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:15px;
+      background:#00c3ff;
+      color:black;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .cart-btn:hover{
+      background:white;
+      transform:scale(1.03);
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .feature-box{
+      background:linear-gradient(180deg,#171717,#101010);
+      padding:40px 30px;
+      border-radius:25px;
+      text-align:center;
+      transition:0.5s;
+      border:1px solid rgba(255,255,255,0.08);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .feature-box:hover{
+      transform:translateY(-12px);
+      box-shadow:0 0 25px rgba(0,195,255,0.3);
+    }
+
+    .feature-box h3{
+      margin:20px 0;
+      font-size:26px;
+      color:#00c3ff;
+    }
+
+    .review-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .review{
+      background:#161616;
+      padding:35px;
+      border-radius:25px;
+      transition:0.5s;
+    }
+
+    .review:hover{
+      transform:scale(1.03);
+      box-shadow:0 0 20px rgba(0,195,255,0.3);
+    }
+
+    .newsletter{
+      background:linear-gradient(135deg,#00c3ff,#005eff);
+      padding:70px;
+      border-radius:30px;
+      text-align:center;
+      color:white;
+    }
+
+    .newsletter h2{
+      font-size:45px;
+      margin-bottom:15px;
+    }
+
+    .newsletter input{
+      width:350px;
+      padding:15px;
+      border:none;
+      border-radius:50px;
+      margin-top:25px;
+      outline:none;
+    }
+
+    .newsletter button{
+      padding:15px 30px;
+      border:none;
+      border-radius:50px;
+      margin-left:10px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .payment-box{
+      max-width:700px;
+      margin:auto;
+      background:#161616;
+      padding:45px;
+      border-radius:30px;
+      box-shadow:0 0 30px rgba(0,195,255,0.15);
+    }
+
+    .payment-box input,
+    .payment-box select{
+      width:100%;
+      padding:15px;
+      margin:15px 0;
+      border:none;
+      border-radius:15px;
+      background:#242424;
+      color:white;
+      outline:none;
+    }
+
+    footer{
+      padding:40px;
+      text-align:center;
+      background:#050505;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column;
+        justify-content:center;
+        text-align:center;
+        gap:40px;
+      }
+
+      .hero-text{
+        width:100%;
+      }
+
+      .hero-image{
+        width:100%;
+      }
+
+      .hero-text h1{
+        font-size:50px;
+        line-height:65px;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+      .newsletter input{
+        width:100%;
+        margin-bottom:15px;
+      }
+
+      .newsletter button{
+        width:100%;
+        margin-left:0;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">HE Shoes</div>
+
+  <nav>
+    <ul>
+      <li><a href="#" onclick="showSection('home')">Home</a></li>
+      <li><a href="#" onclick="showSection('products')">Products</a></li>
+      <li><a href="#" onclick="showSection('features')">Features</a></li>
+      <li><a href="#" onclick="showSection('reviews')">Reviews</a></li>
+      <li><a href="#" onclick="showSection('payment')">Payment</a></li>
+    </ul>
+  </nav>
+
+  <div class="icons">
+    ❤️ 🛒 👤
+  </div>
+</header>
+
+<section class="hero" id="home">
+
+  <div class="hero-text">
+
+    <div style="display:inline-block;padding:10px 22px;border:1px solid rgba(255,255,255,0.1);border-radius:40px;background:rgba(255,255,255,0.05);margin-bottom:25px;color:#00c3ff;backdrop-filter:blur(10px);">
+    🔥 New Arrival 2026 Collection
+    </div>
+    <h1>Premium <span>Sneakers</span> Collection</h1>
+
+    <p>
+      Discover stylish and comfortable shoes with modern design,
+      premium quality and amazing performance.
+    </p>
+
+    <button class="btn" onclick="showSection('products')">Shop Now</button>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop" alt="shoe">
+  </div>
+
+</section>
+
+<section id="products">
+
+  <h1 class="title">Trending <span>Shoes</span></h1>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search Shoes..." onkeyup="searchProduct()">
+  </div>
+
+  <div class="product-grid" id="productGrid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="background:#00c3ff;color:black;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;">BEST SELLER</span>
+        <span style="color:#bdbdbd;font-size:14px;">In Stock</span>
+        </div>
+        <h3>Jordan Navy Blue</h3>
+        <div class="rating">★★★★★</div>
+        <p>Premium basketball sneakers with stylish design.</p>
+        <div class="price">$120</div>
+
+        <select class="size">
+          <option>Select Size</option>
+          <option>39</option>
+          <option>40</option>
+          <option>41</option>
+          <option>42</option>
+        </select>
+
+        <div style="display:flex;gap:10px;">
+        <button class="cart-btn" onclick="addCart()">Add To Cart</button>
+        <button style="width:60px;border:none;border-radius:15px;background:#242424;color:white;font-size:20px;cursor:pointer;">❤️</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="background:#00c3ff;color:black;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;">BEST SELLER</span>
+        <span style="color:#bdbdbd;font-size:14px;">In Stock</span>
+        </div>
+        <h3>Adidas Samba</h3>
+        <div class="rating">★★★★★</div>
+        <p>Classic sneakers with comfortable everyday style.</p>
+        <div class="price">$95</div>
+
+        <select class="size">
+          <option>Select Size</option>
+          <option>39</option>
+          <option>40</option>
+          <option>41</option>
+          <option>42</option>
+        </select>
+
+        <div style="display:flex;gap:10px;">
+        <button class="cart-btn" onclick="addCart()">Add To Cart</button>
+        <button style="width:60px;border:none;border-radius:15px;background:#242424;color:white;font-size:20px;cursor:pointer;">❤️</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="background:#00c3ff;color:black;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;">BEST SELLER</span>
+        <span style="color:#bdbdbd;font-size:14px;">In Stock</span>
+        </div>
+        <h3>Nike Air Max</h3>
+        <div class="rating">★★★★☆</div>
+        <p>Modern running shoes with lightweight comfort.</p>
+        <div class="price">$110</div>
+
+        <select class="size">
+          <option>Select Size</option>
+          <option>39</option>
+          <option>40</option>
+          <option>41</option>
+          <option>42</option>
+        </select>
+
+        <div style="display:flex;gap:10px;">
+        <button class="cart-btn" onclick="addCart()">Add To Cart</button>
+        <button style="width:60px;border:none;border-radius:15px;background:#242424;color:white;font-size:20px;cursor:pointer;">❤️</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="features">
+
+  <h1 class="title">Our <span>Features</span></h1>
+
+  <div class="features">
+
+    <!-- PROFESSIONAL FEATURES -->
+
+    <div class="feature-box">
+      <h1 style="font-size:55px;">🚚</h1>
+      <h3>Fast Delivery</h3>
+      <p>Quick and safe delivery all over Nepal.</p>
+    </div>
+
+    <div class="feature-box">
+      <h1 style="font-size:55px;">🔒</h1>
+      <h3>Secure Payment</h3>
+      <p>100% secure online payment system.</p>
+    </div>
+
+    <div class="feature-box">
+      <h1 style="font-size:55px;">🎧</h1>
+      <h3>24/7 Support</h3>
+      <p>Customer support anytime you need.</p>
+    </div>
+
+    <div class="feature-box">
+      <h1 style="font-size:55px;">↩️</h1>
+      <h3>Easy Return</h3>
+      <p>Easy return and exchange available.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="reviews">
+
+  <h1 class="title">Customer <span>Reviews</span></h1>
+
+  <div class="review-container">
+
+    <!-- VERIFIED CUSTOMER REVIEWS -->
+
+    <div class="review">
+      <div style="display:flex;align-items:center;gap:15px;margin-bottom:20px;">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" style="width:70px;height:70px;border-radius:50%;border:3px solid #00c3ff;">
+      <div>
+      <h2>Alex</h2>
+      <p style="color:#00c3ff;">Verified Buyer</p>
+      </div>
+      </div>
+      <br>
+      <p>"Amazing design and premium quality shoes!"</p>
+    </div>
+
+    <div class="review">
+      <div style="display:flex;align-items:center;gap:15px;margin-bottom:20px;">
+      <img src="https://randomuser.me/api/portraits/men/45.jpg" style="width:70px;height:70px;border-radius:50%;border:3px solid #00c3ff;">
+      <div>
+      <h2>Michael</h2>
+      <p style="color:#00c3ff;">Sneaker Collector</p>
+      </div>
+      </div>
+      <br>
+      <p>"The animation and website UI looks fantastic."</p>
+    </div>
+
+    <div class="review">
+      <div style="display:flex;align-items:center;gap:15px;margin-bottom:20px;">
+      <img src="https://randomuser.me/api/portraits/men/68.jpg" style="width:70px;height:70px;border-radius:50%;border:3px solid #00c3ff;">
+      <div>
+      <h2>John</h2>
+      <p style="color:#00c3ff;">Premium Member</p>
+      </div>
+      </div>
+      <br>
+      <p>"Fast delivery and great customer support."</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="newsletter">
+    <h2>Subscribe Now</h2>
+
+    <p>Get latest shoe collections and offers.</p>
+
+    <input type="email" placeholder="Enter Your Email">
+
+    <button>Subscribe</button>
+  </div>
+
+</section>
+
+<section id="payment">
+
+  <h1 class="title">Online <span>Payment</span></h1>
+
+  <div class="payment-box">
+
+    <div style="display:flex;justify-content:center;gap:15px;margin-bottom:30px;flex-wrap:wrap;">
+    <div style="padding:12px 20px;background:#0f0f0f;border-radius:15px;border:1px solid rgba(255,255,255,0.08);">💳 Visa</div>
+    <div style="padding:12px 20px;background:#0f0f0f;border-radius:15px;border:1px solid rgba(255,255,255,0.08);">🏦 MasterCard</div>
+    <div style="padding:12px 20px;background:#0f0f0f;border-radius:15px;border:1px solid rgba(255,255,255,0.08);">🟢 eSewa</div>
+    <div style="padding:12px 20px;background:#0f0f0f;border-radius:15px;border:1px solid rgba(255,255,255,0.08);">🟣 Khalti</div>
+    </div>
+
+    <form onsubmit="paymentSuccess(event)">
+
+      <input type="text" placeholder="Full Name" required>
+
+      <input type="email" placeholder="Email Address" required>
+
+      <select id="paymentMethod" onchange="showPaymentFields()" required>
+        <option value="">Select Payment Method</option>
+        <option value="esewa">eSewa</option>
+        <option value="khalti">Khalti</option>
+        <option value="card">Credit / Debit Card</option>
+      </select>
+
+      <div id="esewaFields" style="display:none;">
+        <input type="text" placeholder="eSewa Number">
+        <input type="password" placeholder="eSewa MPIN">
+      </div>
+
+      <div id="khaltiFields" style="display:none;">
+        <input type="text" placeholder="Khalti Number">
+        <input type="password" placeholder="Khalti MPIN">
+      </div>
+
+      <div id="cardFields" style="display:none;">
+        <input type="text" placeholder="Card Number">
+        <input type="text" placeholder="Card Holder Name">
+        <input type="text" placeholder="Expiry Date">
+        <input type="password" placeholder="Card Password / CVV">
+      </div>
+
+      <div style="margin-top:20px;padding:20px;border-radius:20px;background:#0f0f0f;border:1px solid rgba(255,255,255,0.08);">
+      <p style="margin-bottom:10px;color:#00c3ff;">🔐 Secure Payment Gateway</p>
+      <p style="font-size:14px;color:#bdbdbd;line-height:25px;">
+      Your payment is encrypted and protected with advanced security system.
+      </p>
+      </div>
+
+      <button class="btn" type="submit">Pay Now</button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="admin">
+
+  <h1 class="title">Admin <span>Panel</span></h1>
+
+  <div class="payment-box">
+
+    <div style="display:flex;justify-content:center;gap:15px;margin-bottom:30px;flex-wrap:wrap;">
+    <div style="padding:12px 20px;background:#0f0f0f;border-radius:15px;border:1px solid rgba(255,255,255,0.08);">💳 Visa</div>
+    <div style="padding:12px 20px;background:#0f0f0f;border-radius:15px;border:1px solid rgba(255,255,255,0.08);">🏦 MasterCard</div>
+    <div style="padding:12px 20px;background:#0f0f0f;border-radius:15px;border:1px solid rgba(255,255,255,0.08);">🟢 eSewa</div>
+    <div style="padding:12px 20px;background:#0f0f0f;border-radius:15px;border:1px solid rgba(255,255,255,0.08);">🟣 Khalti</div>
+    </div>
+
+    <input type="text" id="shoeName" placeholder="Shoe Name">
+
+    <input type="text" id="shoePrice" placeholder="Shoe Price">
+
+    <input type="text" id="shoeImage" placeholder="Image URL or image name">
+
+    <button class="btn" onclick="addProduct()">
+      Add Product
+    </button>
+
+  </div>
+
+</section>
+
+<footer>
+  <h2>HE Shoes Store</h2>
+  <br>
+  <p>Email: support@heshoes.com</p>
+  <p>Phone: +977 9800000000</p>
+  <br>
+  <p>© 2026 HE Shoes. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function showSection(sectionId){
+
+  let sections=document.querySelectorAll('section');
+
+  sections.forEach(section=>{
+    section.style.display='none';
+  });
+
+  if(sectionId==='home'){
+    document.getElementById(sectionId).style.display='flex';
+  }
+  else{
+    document.getElementById(sectionId).style.display='block';
+  }
+
+}
+
+function addCart(){
+  alert('Product Added To Cart Successfully!');
+}
+
+function paymentSuccess(event){
+  event.preventDefault();
+  alert('Payment Successful!');
+}
+
+function showPaymentFields(){
+
+  let method=document.getElementById('paymentMethod').value;
+
+  document.getElementById('esewaFields').style.display='none';
+  document.getElementById('khaltiFields').style.display='none';
+  document.getElementById('cardFields').style.display='none';
+
+  if(method==='esewa'){
+    document.getElementById('esewaFields').style.display='block';
+  }
+
+  else if(method==='khalti'){
+    document.getElementById('khaltiFields').style.display='block';
+  }
+
+  else if(method==='card'){
+    document.getElementById('cardFields').style.display='block';
+  }
+}
+
+function searchProduct(){
+
+  let input=document.getElementById('searchInput').value.toLowerCase();
+
+  let cards=document.querySelectorAll('.card');
+
+  cards.forEach(card=>{
+
+    let title=card.querySelector('h3').innerText.toLowerCase();
+
+    if(title.includes(input)){
+      card.style.display='block';
+    }
+    else{
+      card.style.display='none';
+    }
+
+  });
+
+}
+
+function addProduct(){
+
+  let name=document.getElementById('shoeName').value;
+  let price=document.getElementById('shoePrice').value;
+  let image=document.getElementById('shoeImage').value;
+
+  if(name==='' || price==='' || image===''){
+    alert('Please Fill All Fields');
+    return;
+  }
+
+  let product=document.getElementById('productGrid');
+
+  let newCard=`
+
+  <div class="card">
+
+    <img src="${image}">
+
+    <div class="card-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="background:#00c3ff;color:black;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;">BEST SELLER</span>
+        <span style="color:#bdbdbd;font-size:14px;">In Stock</span>
+        </div>
+
+      <h3>${name}</h3>
+
+      <div class="rating">★★★★★</div>
+
+      <p>New Premium Collection Shoes.</p>
+
+      <div class="price">$${price}</div>
+
+      <select class="size">
+        <option>Select Size</option>
+        <option>39</option>
+        <option>40</option>
+        <option>41</option>
+        <option>42</option>
+      </select>
+
+      <button class="cart-btn" onclick="addCart()">
+        Add To Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  `;
+
+  product.innerHTML += newCard;
+
+  alert('New Product Added Successfully!');
+
+  document.getElementById('shoeName').value='';
+  document.getElementById('shoePrice').value='';
+  document.getElementById('shoeImage').value='';
+
+}
+
+</script>
+
+</body>
+</html>
+
+
